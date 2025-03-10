@@ -1,41 +1,41 @@
-# Documentation du Projet KeyCube
+# KeyCube Project Documentation
 
-## Outils Utilisés
+## Tools Used
 - **Adafruit MacroPad RP2040**
-- **Bibliothèques CircuitPython**
+- **CircuitPython Libraries**
 - **Mu Editor**
-- **Bibliothèques Adafruit**
+- **Adafruit Libraries**
 - **MIDI-OX**
 - **VirtualMIDISynth**
 
 ---
 
-## Installation de CircuitPython sur le MacroPad RP2040
+## Installing CircuitPython on the MacroPad RP2040
 
-Pour commencer, il faut installer la dernière version de CircuitPython pour le MacroPad RP2040. Suivez les étapes ci-dessous :
+To get started, you need to install the latest version of CircuitPython for the MacroPad RP2040. Follow the steps below:
 
-1. Téléchargez la version appropriée de CircuitPython depuis [ce lien](https://circuitpython.org/board/adafruit_macropad_rp2040/).
-2. Branchez le MacroPad à votre ordinateur via USB-C.
-3. Mettez le MacroPad en mode **BOOT** en appuyant sur le curseur en haut à droite tout en maintenant le bouton sur le côté gauche du board.
-4. Glissez le fichier CircuitPython téléchargé dans le périphérique `RPI-RP2` qui apparaît dans vos fichiers.
-5. Une fois l'installation terminée, le périphérique devrait passer de `RPI-RP2` à `CIRCUITPY`.
-
----
-
-## Installation de Mu Editor
-
-Pour écrire et transférer du code CircuitPython sur le MacroPad, nous utilisons **Mu Editor**. Voici comment l'installer :
-
-1. Rendez-vous sur [le site officiel de Mu Editor](https://codewith.mu).
-2. Téléchargez et installez l'IDE.
-3. Au premier lancement, sélectionnez le mode **CircuitPython**.
-4. Si vous n'avez pas encore branché votre MacroPad, un message d'erreur peut apparaître. Branchez simplement le MacroPad et Mu Editor le détectera automatiquement.
+1. Download the appropriate version of CircuitPython from [this link](https://circuitpython.org/board/adafruit_macropad_rp2040/).
+2. Connect the MacroPad to your computer via USB-C.
+3. Put the MacroPad into **BOOT mode** by pressing the top-right cursor button while holding the button on the left side of the board.
+4. Drag and drop the downloaded CircuitPython file into the `RPI-RP2` device that appears in your files.
+5. Once the installation is complete, the device should change from `RPI-RP2` to `CIRCUITPY`.
 
 ---
 
-## Première Version du Code
+## Installing Mu Editor
 
-Cette première version du code permet au MacroPad d'émettre une fréquence sonore en fonction de la touche pressée.
+To write and transfer CircuitPython code to the MacroPad, we use **Mu Editor**. Here’s how to install it:
+
+1. Go to [the official Mu Editor website](https://codewith.mu).
+2. Download and install the IDE.
+3. On the first launch, select the **CircuitPython** mode.
+4. If you haven’t connected your MacroPad yet, an error message may appear. Simply connect your MacroPad, and Mu Editor will detect it automatically.
+
+---
+
+## First Version of the Code
+
+This initial version of the code allows the MacroPad to emit a sound frequency based on the key pressed.
 
 ```python
 import time
@@ -44,10 +44,10 @@ import terminalio
 from adafruit_display_text import label
 from adafruit_macropad import MacroPad
 
-# Initialisation du MacroPad
+# Initialize the MacroPad
 macropad = MacroPad()
 
-# Fréquences des notes (do, ré, mi, fa, sol, la, si, do)
+# Frequencies of the notes (C, D, E, F, G, A, B, C)
 NOTES = [
     262, 294, 330, 349,
     392, 440, 494, 523,
@@ -57,9 +57,9 @@ NOTES = [
 macropad.display.auto_refresh = False
 group = displayio.Group()
 
-# Texte affiché sur l'écran au démarrage
-text_area = label.Label(terminalio.FONT, text="Appuie sur une touche !", color=0xFFFFFF)
-text_area.anchor_point = (0.5, 0.5)  # Centrer
+# Text displayed on the screen at startup
+text_area = label.Label(terminalio.FONT, text="Press a key!", color=0xFFFFFF)
+text_area.anchor_point = (0.5, 0.5)  # Center
 text_area.anchored_position = (macropad.display.width // 2, macropad.display.height // 2)
 
 group.append(text_area)
@@ -74,76 +74,76 @@ while True:
         if key_index < len(NOTES):
             frequency = NOTES[key_index]
 
-            # Changement du texte affiché
+            # Change the displayed text
             text_area.text = f"Note: {frequency} Hz"
             macropad.display.refresh()
 
-            # Jouer la note
+            # Play the note
             macropad.start_tone(frequency)
-            time.sleep(0.2)  # Durée du son
-            macropad.stop_tone()  # Arrêter le son
+            time.sleep(0.2)  # Sound duration
+            macropad.stop_tone()  # Stop the sound
 
     time.sleep(0.01)
 ```
 
-**Remarque :** Avec ce code, le son sort directement de la carte Arduino.
+**Note:** With this code, the sound will come directly from the Arduino board.
 
 ---
 
-## Utilisation d'un fichier `.sf2` pour jouer de "vrais sons"
+## Using an `.sf2` File to Play "Real Sounds"
 
-Pour faire sortir le son directement depuis l'ordinateur, deux solutions sont possibles :
+To output sound directly from your computer, two solutions are possible:
 
-1. **Utiliser un logiciel MIDI sur votre PC :**
-   - Le MacroPad enverra des notes MIDI à l’ordinateur.
-   - Des logiciels comme **GarageBand**, **Ableton Live**, **FL Studio**, **Virtual MIDI Piano Keyboard (VMPK)** ou **MIDI-OX** peuvent interpréter ces notes et jouer le son.
+1. **Use MIDI software on your PC:**
+   - The MacroPad will send MIDI notes to the computer.
+   - Software like **GarageBand**, **Ableton Live**, **FL Studio**, **Virtual MIDI Piano Keyboard (VMPK)**, or **MIDI-OX** can interpret these notes and play the sound.
 
-2. **Utiliser un script Python sur votre PC :**
-   - Le MacroPad enverra des touches clavier.
-   - Un programme Python sur votre PC écoutera ces touches et jouera le son avec **pydub** ou **pygame.mixer**.
+2. **Use a Python script on your PC:**
+   - The MacroPad will send keyboard inputs.
+   - A Python program on your PC will listen for these inputs and play the sound using **pydub** or **pygame.mixer**.
 
-Dans ce projet, nous avons choisi la première option : utiliser un logiciel pour récupérer les entrées MIDI envoyées par le MacroPad.
+In this project, we chose the first option: using software to receive MIDI inputs sent by the MacroPad.
 
-### Configuration du MacroPad pour envoyer des messages MIDI
+### Configuring the MacroPad to Send MIDI Messages
 
-Pour que le MacroPad puisse envoyer des messages MIDI via USB, il est nécessaire d'installer les bibliothèques `adafruit_midi` et `usb_midi` sur la carte CircuitPython. Si elles ne sont pas présentes dans votre dossier `/lib`, vous pouvez les télécharger depuis l'[Adafruit CircuitPython Bundle](https://circuitpython.org/libraries).
+For the MacroPad to send MIDI messages via USB, you need to install the `adafruit_midi` and `usb_midi` libraries on the CircuitPython board. If they are not present in your `/lib` folder, you can download them from the [Adafruit CircuitPython Bundle](https://circuitpython.org/libraries).
 
-### Configuration de l'ordinateur pour lire le MIDI
+### Configuring the Computer to Read MIDI
 
-Sous Windows, nous utilisons **VirtualMIDISynth** et **MIDI-OX** pour interpréter les signaux MIDI.
+On Windows, we use **VirtualMIDISynth** and **MIDI-OX** to interpret MIDI signals.
 
-#### Installation et configuration de VirtualMIDISynth
+#### Installing and Configuring VirtualMIDISynth
 
-1. Téléchargez **VirtualMIDISynth** depuis [ce lien](https://coolsoft.altervista.org/en/virtualmidisynth).
-2. Installez le logiciel.
-3. Téléchargez un fichier `.sf2` (banque de sons MIDI) depuis [Musical Artifacts](https://musical-artifacts.com/artifacts?formats=sf2&order=most_downloaded&tags=soundfont).
-4. Ouvrez **VirtualMIDISynth** et ajoutez votre fichier `.sf2` en cliquant sur la croix verte à droite.
+1. Download **VirtualMIDISynth** from [this link](https://coolsoft.altervista.org/en/virtualmidisynth).
+2. Install the software.
+3. Download an `.sf2` file (MIDI soundbank) from [Musical Artifacts](https://musical-artifacts.com/artifacts?formats=sf2&order=most_downloaded&tags=soundfont).
+4. Open **VirtualMIDISynth** and add your `.sf2` file by clicking the green plus icon on the right.
 
-#### Installation et configuration de MIDI-OX
+#### Installing and Configuring MIDI-OX
 
-1. Téléchargez **MIDI-OX** depuis [ce site](http://www.midiox.com).
-2. Installez le logiciel.
-3. Allez dans l'onglet **Options** puis **MIDI Devices** pour configurer les périphériques MIDI.
+1. Download **MIDI-OX** from [this site](http://www.midiox.com).
+2. Install the software.
+3. Go to the **Options** tab and then **MIDI Devices** to configure MIDI devices.
 
 ---
 
-## Dernière Version du Code
+## Final Version of the Code
 
-Ce code permet de jouer des notes de piano (ou d'autres instruments selon le fichier `.sf2` utilisé) en fonction de la touche pressée.
+This code allows you to play piano notes (or other instruments depending on the `.sf2` file used) based on the key pressed.
 
 ```python
-# Code final pour envoyer des messages MIDI
+# Final code to send MIDI messages
 import usb_midi
 import adafruit_midi
 from adafruit_midi.note_on import NoteOn
 from adafruit_midi.note_off import NoteOff
 from adafruit_macropad import MacroPad
 
-# Initialisation du MacroPad et du MIDI
+# Initialize the MacroPad and MIDI
 macropad = MacroPad()
 midi = adafruit_midi.MIDI(midi_out=usb_midi.ports[1], out_channel=0)
 
-# Notes MIDI correspondant aux touches
+# MIDI notes corresponding to the keys
 NOTES = [60, 62, 64, 65, 67, 69, 71, 72, 74, 76, 77, 79]
 
 while True:
@@ -153,13 +153,14 @@ while True:
         if key_index < len(NOTES):
             note = NOTES[key_index]
             if key_event.pressed:
-                midi.send(NoteOn(note, 120))  # Envoyer une note MIDI
+                midi.send(NoteOn(note, 120))  # Send a MIDI note
             else:
-                midi.send(NoteOff(note, 0))   # Arrêter la note MIDI
+                midi.send(NoteOff(note, 0))   # Stop the MIDI note
 ```
 
 ---
 
 ## Conclusion
 
-Ce projet permet de transformer le MacroPad RP2040 en un contrôleur MIDI personnalisé. En utilisant des fichiers `.sf2`, vous pouvez jouer une variété d'instruments virtuels directement depuis votre ordinateur. N'hésitez pas à explorer d'autres bibliothèques et logiciels pour étendre les fonctionnalités de votre KeyCube !
+This project transforms the MacroPad RP2040 into a custom MIDI controller. By using `.sf2` files, you can play a variety of virtual instruments directly from your computer. Feel free to explore other libraries and software to expand the functionality of your KeyCube!
+
