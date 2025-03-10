@@ -1,6 +1,3 @@
-Voici une version structurée et formatée en Markdown pour votre documentation Wiki. J'ai organisé le texte en sections claires, ajouté des titres, des sous-titres, et des blocs de code pour une meilleure lisibilité. Vous pouvez l'adapter en fonction de vos besoins et y ajouter vos images aux endroits appropriés.
-
-```markdown
 # Documentation du Projet KeyCube
 
 ## Outils Utilisés
