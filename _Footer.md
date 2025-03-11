@@ -20,6 +20,8 @@ To get started, you need to install the latest version of CircuitPython for the 
 4. Drag and drop the downloaded CircuitPython file into the `RPI-RP2` device that appears in your files.
 5. Once the installation is complete, the device should change from `RPI-RP2` to `CIRCUITPY`.
 
+![image of the board to reset](https://github.com/keycube/k3MIDIController/blob/main/adafruit_products_MacroPad_boot_reset.jpg)
+
 ---
 
 ## Installing Mu Editor
@@ -119,11 +121,15 @@ On Windows, we use **VirtualMIDISynth** and **MIDI-OX** to interpret MIDI signal
 3. Download an `.sf2` file (MIDI soundbank) from [Musical Artifacts](https://musical-artifacts.com/artifacts?formats=sf2&order=most_downloaded&tags=soundfont).
 4. Open **VirtualMIDISynth** and add your `.sf2` file by clicking the green plus icon on the right.
 
+![configuration of virtualMIDISynth](https://github.com/keycube/k3MIDIController/blob/main/virtualsynth.png)
+
 #### Installing and Configuring MIDI-OX
 
 1. Download **MIDI-OX** from [this site](http://www.midiox.com).
 2. Install the software.
 3. Go to the **Options** tab and then **MIDI Devices** to configure MIDI devices.
+
+![midiox UI](https://github.com/keycube/k3MIDIController/blob/main/midiox.png)
 
 ---
 
