@@ -16,7 +16,8 @@ Ce document a pour but de décrire les différentes pistes et avancées sur la p
 Le projet KeyCube est un projet de console multifonction cubique avec sur chaque face des touches de clavier d'ordinateur. Il est prévu qu'il fasse office de clavier PC, de console de jeu (avec des émulateurs, par exemple Doom) et qu'il fasse, d'une manière ou d'une autre, de la musique, que cela soit en tant que controlleur PC ou en tant que micro sampler.
 ## Spécifications materielles
 Le KeyCube est basé sur un Raspberry Pico relié a des matrices de touches. Il est prévu qu'il ait un écran pour l'interface, et un haut parleur pour le feedback sonore et la musique. Il est probable qu'il ait aussi des boutons dédiés au MIDI et une sortie USB pour le connecter a un PC. Au niveau software, nous utilisons CircuitPython via Thonny pour le développement, avec les librairies board pour gerer les pins du pico, audiomp3 et audiowmio pour le playback audio. 
-![KeyCube](KeyCube.png)
+![KeyCube](https://github.com/user-attachments/assets/d3ac5d41-39fe-4f20-8aa3-bbbdf07723e2)
+![image](https://github.com/user-attachments/assets/c505a562-77b0-4bb4-a8fb-48e863adb4b4)
 Une version prototype du KeyCube
 
 ### Hardware sonore
@@ -24,8 +25,6 @@ Différents types d'hauts parleurs ont étés testés pour le KeyCube. Sachant q
 Nous avons commencé a regarder des références de haut parleurs sur [ce site](https://www.petoindominique.fr/php/mysql_multihp3.php), qui référence tout les haut parleurs en fonction de leur performance et de leur tension d'alimentation de facon très détaillée, mais nous avons pris au final des haut parleur de la boutique adafruit, notamment [ce modèle](https://www.adafruit.com/product/4445) qui fonctionne avec une tension de 3.3V et 3W de puissance, et [celui ci](https://www.adafruit.com/product/5986) qui fonctionne avec 1W de puissance, mais nous avons décidés de rester sur le premier modèle. 
 Pour amplifier le signal PWM qui servirait de signal audio, nous avons pris [cet amplifieur](https://www.adafruit.com/product/2130) afin de pouvoir amplifier le signal audio du Pico.
 Nous avons étudié la piste de l'amplificateur I2S MAX98357A, qui lui possede une entréenumérique I2S, avec un voltage similaire et une qualitée sonore légèrement supérieure,mais nous avons décidé de rester sur l'amplificateur PWM pour des raisons desimplicitée.
-![image](https://github.com/user-attachments/assets/fe23813f-5432-4685-8da8-a08880299da2)
-![KeyCube](https://github.com/user-attachments/assets/e9675fc3-3bb6-48e5-9440-f2f05a0dc5ff)
 
 Nous utilisons CircuitPython pour ce qui est du dévloppement, qui est une fork plus avancé de MicroPython, qui est une version adaptée au microcontrolleur de Python. Pour L'instant, nous utilisons avec cela les librairies [audiomp3](https://docs.circuitpython.org/en/latest/shared-bindings/audiomp3/) et [audiopwmio](https://docs.circuitpython.org/en/latest/shared-bindings/audiopwmio/) pour le playback audio, [adafruit_midi](https://docs.circuitpython.org/projects/midi/en/latest/api.html) (qui requiert d'installer le pack de dépendances adafruit !) et [usb_midi](https://docs.circuitpython.org/en/latest/shared-bindings/usb_midi/) pour le coté midi controller et board pour gerer les pins du pico.
 ## Pistes de développement
@@ -93,7 +92,8 @@ while True:
     midi.send(NoteOff(60, 0))
     time.sleep(1)
 ```
-![alt text](image.png)
+![image](https://github.com/user-attachments/assets/4391084c-034c-43d5-a788-9683cc082046)
+![KeyCube](https://github.com/user-attachments/assets/7d81f662-05db-4721-9736-e4e3771d5d21)
 Si tout se passe bien, vous devriez voir des notes s'afficher sur le site web ou le logiciel de musique.
 
 ## Conclusion
