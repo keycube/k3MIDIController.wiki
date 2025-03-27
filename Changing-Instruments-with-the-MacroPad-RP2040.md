@@ -6,7 +6,6 @@ In this project improvement, I added the ability to change instruments using the
 To achieve this, a **SoundFont (SF2) file** containing multiple instruments is required.  
 I found one that includes **185 different instruments**, allowing for a wide variety of sounds.
 
-### Context
 
 I am using an **Adafruit MacroPad RP2040**, which has **12 keys**.  
 In my implementation, the **first three keys** are used to switch instruments, while the **remaining nine** are assigned to musical notes.
