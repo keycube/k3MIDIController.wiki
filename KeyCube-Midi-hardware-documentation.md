@@ -17,7 +17,6 @@ Le projet KeyCube est un projet de console multifonction cubique avec sur chaque
 ## Spécifications materielles
 Le KeyCube est basé sur un Raspberry Pico relié a des matrices de touches. Il est prévu qu'il ait un écran pour l'interface, et un haut parleur pour le feedback sonore et la musique. Il est probable qu'il ait aussi des boutons dédiés au MIDI et une sortie USB pour le connecter a un PC. Au niveau software, nous utilisons CircuitPython via Thonny pour le développement, avec les librairies board pour gerer les pins du pico, audiomp3 et audiowmio pour le playback audio. 
 ![KeyCube](https://github.com/user-attachments/assets/d3ac5d41-39fe-4f20-8aa3-bbbdf07723e2)
-![image](https://github.com/user-attachments/assets/c505a562-77b0-4bb4-a8fb-48e863adb4b4)
 Une version prototype du KeyCube
 
 ### Hardware sonore
@@ -93,7 +92,6 @@ while True:
     time.sleep(1)
 ```
 ![image](https://github.com/user-attachments/assets/4391084c-034c-43d5-a788-9683cc082046)
-![KeyCube](https://github.com/user-attachments/assets/7d81f662-05db-4721-9736-e4e3771d5d21)
 Si tout se passe bien, vous devriez voir des notes s'afficher sur le site web ou le logiciel de musique.
 
 ## Conclusion
