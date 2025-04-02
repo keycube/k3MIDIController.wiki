@@ -28,36 +28,52 @@ Nous avons étudié la piste de l'amplificateur I2S MAX98357A, qui lui possede u
 Nous utilisons CircuitPython pour ce qui est du dévloppement, qui est une fork plus avancé de MicroPython, qui est une version adaptée au microcontrolleur de Python. Pour L'instant, nous utilisons avec cela les librairies [audiomp3](https://docs.circuitpython.org/en/latest/shared-bindings/audiomp3/) et [audiopwmio](https://docs.circuitpython.org/en/latest/shared-bindings/audiopwmio/) pour le playback audio, [adafruit_midi](https://docs.circuitpython.org/projects/midi/en/latest/api.html) (qui requiert d'installer le pack de dépendances adafruit !) et [usb_midi](https://docs.circuitpython.org/en/latest/shared-bindings/usb_midi/) pour le coté midi controller et board pour gerer les pins du pico.
 ## Pistes de développement
 ### Sampling MP3
-La prémiere piste de développement pour le Keycube fut de faire une DAW jouant des samples en MP3. Nous nous sommes basés sur [ce tutoriel](https://learn.adafruit.com/mp3-playback-rp2040). Nous avons réussi a faire plusieurs tests de lecteur de MP3 et de WAV, mais nous avons remarqué une qualitée sonore mauvaise pour plusieurs raisons :
+La première piste de développement pour le Keycube fut de faire une DAW jouant des samples en MP3. Nous nous sommes basés sur [ce tutoriel](https://learn.adafruit.com/mp3-playback-rp2040). Nous avons réussi a faire plusieurs tests de lecteur de MP3 et de WAV, mais nous avons remarqué une qualitée sonore mauvaise pour plusieurs raisons :
 - Le signal PWN du Pico est limité a 10 bits, ce qui fait que des bitrates en dessous de 64kbps ne sont pas supportés, ce qui diminue drasticement la qualité sonore, les titres musicaux en streaming de youtube sont a 256kbps en référence.
 - Le taux d'échantillonage est limité a 24khz, ce qui est très bas pour de la musique, et qui fait que les aigus sont coupés.
 - La mémoire du raspberry pico est limitée a 2MB, ce qui fait que des fichiers de musique de plus de 2MB ne peuvent pas être lus, nous avons donc du tester avec des fichiers mp3 très courts.
 ### Midi
-La piste étudiée actuellement est la piste du MIDI, notament la normalisation [Géneral MIDI 1](https://fr.wikipedia.org/wiki/General_MIDI). Dans l'idée ce serait de faire un synthétiseur MIDI se basant sur des soundfonts en format .sf2, qui sont des fichiers contenant des samples de sons d'instruments de musique. Un des points positifs de cette technologie serait que l'utilisateur pourrait choisir sa propre soundfont, parmis un vaste nombre de soundfont en ligne, qui souvent reprennent les banques de son utilisés par des jeux ou des consoles de jeu (des soundfonts de Zelda 64, de SM64, de Doom, de la Super NES...). Nous avons commencé a regarder des bibliothèques python pour le MIDI, 
-TODO : integrer des bibliothèques python pour le MIDI
+La piste étudiée actuellement est la piste du MIDI, notament la normalisation [Géneral MIDI 1](https://fr.wikipedia.org/wiki/General_MIDI). 
+Dans l'idée ce serait de faire un synthétiseur MIDI se basant sur des soundfonts en format .sf2, qui sont des fichiers contenant des samples de sons d'instruments de musique. 
+
+Un des points positifs de cette technologie serait que l'utilisateur pourrait choisir sa propre soundfont, parmis un vaste nombre de soundfont en ligne, qui souvent reprennent les banques de son utilisés par des jeux ou des consoles de jeu (des soundfonts de Zelda 64, de SM64, de Doom, de la Super NES...).
+
+Nous avons commencé a regarder des bibliothèques python pour le MIDI, le problème estque CircuitPython ne peut pas lire les fichiers .sf2, ducoup un des moyens de outrepasser ce problème est d'extraire les samples en .wav et de décomposer chacun deces samples pour former les différentes notes de chaque instrument. 
+
+Le problème est que cela ferait beaucoup de samples (une soundfont a envirion 100 samples * 12 notes par octave * 4 octaves = 4800 samples), et que cela prendrait beaucoup de place sur le pico, qui n'a que 2MB de mémoire. Pour les tests de prototypage nous avons donc décidés de limiter a un seul instrument, le piano.
+
+Pour ce qui est de la lecture de fichier MIDI, elle est limitée par le nombre d'instruments disponibles sur le PICO mais elle reste envisageable, mais pour tester il nous faudra donc un fichier MIDI avec que du piano, et pour que cela marche il faudra convertir le fichier midi en temps réel sur le pico, pour donner les instructions de lecture de WAV au pico.
 ### Controller DAW
 Une autre piste de développement serait de faire un controlleur DAW, qui permettrait de controler des logiciels de musique comme Ableton Live, FL Studio, ou Pro Tools.
-C'est une option qui peut etre envisagée en parralèle des autres, le cube pouvant dans le futur etre sur plusieurs modes, a la fois standalone et en tant que controlleur sur PC.
+C'est une option qui peut etre envisagée en parallèle des autres, le cube pouvant dans le futur etre sur plusieurs modes, a la fois standalone et en tant que controlleur sur PC.
 ## Tutoriel
 ### Tutoriel Sampling MP3
-En se basant sur [ce tutoriel](https://learn.adafruit.com/mp3-playback-rp2040), il faut :
+En se basant sur [ce tutoriel](https://learn.adafruit.com/mp3-playback-rp2040), mais en changeant en mettant un MAX98357A il faut :
 - Installer CircuitPython sur le Raspberry Pico
 - Installer les librairies audiomp3 et audiowmio et board
 - Télécharger un fichier MP3 au bon bitrate et taux d'échantillonage (dans l'exemple, le fichier slow.mp3)
-- Brancher le haut parleur sur le Pico via l'amplificateur en faisant une soudure et en branchant les pins sur le Pico (Pins PAM8302 A+ au Pico GP0, PAM8302 A- au Pico GND, PAM8302 VIN au Pico 3.3v, PAM8302 GND au Pico GND, PAM8302 screw terminal + au speaker +, PAM8302 screw terminal - to speaker -)
+- Brancher le haut parleur sur le Pico via l'amplificateur en faisant une soudure et en branchant les pins sur le Pico (Pins MAX98357A BCLK au Pico GP10, MAX98357A DIN au Pico GP9, MAX98357A LRC au Pico GP11, MAX98357A VIN au Pico 3.3v, MAX98357A GND au Pico GND, MAX98357A screw terminal + au speaker +, MAX98357A screw terminal - to speaker -)
 - Brancher le Pico a l'ordinateur et copier le code suivant :
 ```python
 import board
-import audiomp3
-import audiopwmio
+import audiobusio
+import audiocore
+import time
 
-audio = audiopwmio.PWMAudioOut(board.GP0)
+# Configuration I2S
+bclk_pin = board.GP10   # Horloge I2S
+lrc_pin = board.GP11    # Left-Right Clock
+din_pin = board.GP9     # Données audio
 
-decoder = audiomp3.MP3Decoder(open("slow.mp3", "rb"))
+# Initialisation de l'I2S et de l'ampli
+i2s = audiobusio.I2SOut(bit_clock=bclk_pin, word_select=lrc_pin, data=din_pin)
 
-audio.play(decoder)
-while audio.playing:
-    pass
+# Charger le fichier WAV
+with open("test.wav", "rb") as f:
+    wav = audiocore.WaveFile(f)
+    i2s.play(wav)  # Lecture en boucle
+    while i2s.playing:
+        time.sleep(0.1)  # Évite de bloquer CircuitPython
 ```
 - Lancer le code sur le Pico
 ### Tutoriel MIDI
